@@ -1,0 +1,93 @@
+@import url('https://fonts.googleapis.com/css2?family=Reenie+Beanie&family=Source+Code+Pro:wght@500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        -webkit-tap-highlight-color: transparent;
+    }
+    @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+    }
+    body {
+        @apply bg-white text-slate-800 font-sans antialiased dark:bg-slate-900 dark:text-slate-300;
+    }
+    section[id] {
+        scroll-margin-top: 4.5rem;
+    }
+    ::selection {
+        @apply bg-brand-200 text-brand-900 dark:bg-brand-400/40 dark:text-white;
+    }
+    :focus-visible {
+        @apply outline-none ring-2 ring-brand-500 ring-offset-2 ring-offset-white dark:ring-brand-300 dark:ring-offset-slate-900;
+    }
+}
+
+@layer components {
+    .container-page {
+        @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+    }
+    .section {
+        @apply py-20 md:py-28;
+    }
+    .section-alt {
+        @apply bg-slate-50 dark:bg-slate-950/40;
+    }
+    .eyebrow {
+        @apply inline-flex items-center gap-3 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-brand-600 dark:text-brand-300;
+    }
+    .eyebrow-line::before {
+        content: '';
+        @apply block h-px w-6 bg-current;
+    }
+    .section-title {
+        @apply mt-3 text-3xl font-bold tracking-tight text-slate-900 dark:text-white md:text-4xl;
+    }
+    .section-lead {
+        @apply mt-4 max-w-2xl text-base leading-relaxed text-slate-500 dark:text-slate-400;
+    }
+    .card {
+        @apply rounded-xl border border-slate-200 bg-white shadow-sm transition-all duration-300 dark:border-slate-700/70 dark:bg-slate-800;
+    }
+    .card-hover {
+        @apply hover:-translate-y-1 hover:shadow-lg motion-reduce:hover:translate-y-0;
+    }
+    .btn {
+        @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold transition-colors duration-200;
+    }
+    .btn-primary {
+        @apply btn bg-brand-600 text-white shadow-sm shadow-brand-600/30 hover:bg-brand-700 dark:bg-brand-500 dark:hover:bg-brand-400;
+    }
+    .btn-outline {
+        @apply btn border border-slate-300 text-slate-700 hover:border-brand-600 hover:text-brand-600 dark:border-slate-600 dark:text-slate-200 dark:hover:border-brand-300 dark:hover:text-brand-300;
+    }
+    .tag {
+        @apply inline-flex items-center rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-600 dark:border-slate-700 dark:bg-slate-900/60 dark:text-slate-300;
+    }
+    .pill {
+        @apply inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 shadow-sm dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200;
+    }
+    .dot {
+        @apply inline-block h-2 w-2 flex-shrink-0 rounded-full bg-brand-500 dark:bg-brand-300;
+    }
+    .link {
+        @apply font-semibold text-brand-600 underline-offset-4 hover:underline dark:text-brand-300;
+    }
+    .logo-text {
+        @apply font-logo bg-gradient-to-r from-logo-from to-logo-to bg-clip-text text-transparent;
+    }
+
+    /* Scroll reveal (see v-reveal in main.js) */
+    .reveal {
+        @apply translate-y-4 opacity-0 blur-[2px] transition-all duration-700 ease-out;
+    }
+    .reveal.is-visible {
+        @apply translate-y-0 opacity-100 blur-0;
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .reveal { @apply translate-y-0 opacity-100 blur-0 transition-none; }
+    }
+}

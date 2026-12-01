@@ -1,0 +1,26 @@
+{
+  "name": "protiva-ahammed.github.io",
+  "homepage": "https://protiva-ahammed.github.io/",
+  "version": "0.0.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "prepare-site": "npm run build && sh deploy.sh"
+  },
+  "dependencies": {
+    "@fortawesome/fontawesome-svg-core": "^6.4.0",
+    "@fortawesome/free-brands-svg-icons": "^6.4.0",
+    "@fortawesome/vue-fontawesome": "^3.0.3",
+    "@heroicons/vue": "^2.0.17",
+    "@vitejs/plugin-vue": "^4.2.1",
+    "autoprefixer": "^10.4.14",
+    "postcss": "^8.4.23",
+    "tailwindcss": "^3.3.2",
+    "vite": "^4.3.4",
+    "vue": "^3.2.47",
+    "vue-router": "^4.1.6"
+  }
+}
