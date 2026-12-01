@@ -11,4 +11,3 @@ npm run dev      # preview locally
 npm run prepare-site   # build and stage locally; never pushes
 ```
 
-Based on [webdev_portfolio](https://github.com/mimaishel/webdev_portfolio) by Maxim Shelepov (MIT, see LICENSE).
